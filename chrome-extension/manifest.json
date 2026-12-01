@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Trợ lý ảo",
+  "version": "1.0.0",
+  "description": "Trợ lý ảo bay lơ lửng trên mọi trang web: chat, theo dõi công việc, báo cáo hằng ngày.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://api.anthropic.com/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Mở trợ lý ảo" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
